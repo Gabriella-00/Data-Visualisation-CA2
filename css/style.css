@@ -271,3 +271,15 @@ footer { background: var(--bs-tertiary-bg); }
   .hero .btn-lg { padding: .6rem 1rem; font-size: 1.05rem; }
 }
 [data-bs-theme="dark"] .hero .btn-outline-secondary { color: #dbe6f2; border-color: #5b6b7d; }
+#helpButton { border-radius: 50%; width: 34px; height: 34px; padding: 0; display: inline-grid; place-items: center; }
+.help-list li { display: flex; gap: .85rem; padding: .6rem 0; }
+.help-list li + li { border-top: 1px solid var(--bs-border-color-translucent); }
+.help-list li > i { flex: 0 0 auto; width: 2rem; height: 2rem; display: inline-grid; place-items: center; background: var(--accent-light); color: var(--accent); border-radius: 50%; }
+.search-note { background: var(--accent-light); }
+.search-results .list-group-item { padding: .6rem 1rem; }
+@media (max-width: 575.98px) {
+  .site-search { width: 9.5rem; }
+  .site-search .form-control { font-size: .8rem; padding-left: .25rem; }
+  #helpButton, #themeToggle { margin-left: .35rem !important; }
+  .navbar-toggler { margin-left: .35rem !important; padding: .25rem .5rem; }
+}

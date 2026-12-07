@@ -38,6 +38,11 @@
         <div id="searchStatus" class="visually-hidden" aria-live="polite"></div>
       </form>
 
+      <button id="helpButton" class="btn btn-sm btn-outline-secondary ms-2 order-lg-4" type="button"
+              data-bs-toggle="modal" data-bs-target="#helpModal" aria-label="Help: how to use this site">
+        <i class="bi bi-question-lg" aria-hidden="true"></i>
+      </button>
+
       <button id="themeToggle" class="btn btn-sm btn-outline-secondary ms-2 order-lg-4" type="button"
               aria-label="Switch to dark mode" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Dark mode">
         <i class="bi bi-moon-stars" aria-hidden="true"></i>
@@ -453,6 +458,36 @@
           <a href="files/Gabriella_Kostova_CV.pdf" class="btn btn-outline-primary me-auto" download><i class="bi bi-file-earmark-arrow-down me-1" aria-hidden="true"></i>CV (PDF)</a>
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
           <a href="#contact" class="btn btn-primary" data-bs-dismiss="modal">Send a message</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="helpModalLabel"><i class="bi bi-question-circle me-2" aria-hidden="true"></i>How to use this site</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-unstyled help-list mb-0">
+            <li><i class="bi bi-search" aria-hidden="true"></i>
+              <div><strong>Search</strong><br>Type in the search box or press <kbd>/</kbd> to jump to it. Use the arrow keys to move through results and Enter to go to one. Short forms like <button type="button" class="btn btn-link p-0 align-baseline" data-help-search="ML">ML</button> and small spelling mistakes still work.</div></li>
+            <li><i class="bi bi-funnel" aria-hidden="true"></i>
+              <div><strong>Projects</strong><br>Use the filter buttons to show one type of project, and Read more to see the full details.</div></li>
+            <li><i class="bi bi-mortarboard" aria-hidden="true"></i>
+              <div><strong>Education</strong><br>Choose a year to see the modules and grades for that year.</div></li>
+            <li><i class="bi bi-envelope" aria-hidden="true"></i>
+              <div><strong>Contact</strong><br>Send a message with the form, open the contact card, or download my CV as a PDF.</div></li>
+            <li><i class="bi bi-moon-stars" aria-hidden="true"></i>
+              <div><strong>Dark mode</strong><br>The moon button switches between light and dark. The site remembers your choice.</div></li>
+            <li><i class="bi bi-house-door" aria-hidden="true"></i>
+              <div><strong>Getting around</strong><br>The house icon takes you back to the top. Press <kbd>?</kbd> to open this help again.</div></li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Got it</button>
         </div>
       </div>
     </div>

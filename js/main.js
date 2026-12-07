@@ -137,7 +137,7 @@ function buildIndex() {
   const items = [];
   $$("main [data-search-title]").forEach((section) => {
     const sectionTitle = section.dataset.searchTitle;
-    $$("h1, h2, h3, h4, p, li, td, th, .badge, .accordion-button, .accordion-body", section).forEach((el) => {
+    $$("h1, h2, h3, h4, p, li, td, th, .badge, .accordion-button, .accordion-body, a.btn", section).forEach((el) => {
       if (el.querySelector("p, li, td, h3, h4")) return;
       const text = el.textContent.replace(/\s+/g, " ").trim();
       if (text.length > 1) items.push({ el, text, sectionTitle, sectionId: section.id });
@@ -147,7 +147,8 @@ function buildIndex() {
 }
 
 function snippet(text, query) {
-  const i = text.toLowerCase().indexOf(query.toLowerCase());
+  const found = text.toLowerCase().indexOf(query.toLowerCase());
+  const i = found < 0 ? 0 : found;
   const start = Math.max(0, i - 30);
   const end = Math.min(text.length, i + query.length + 50);
   let s = (start > 0 ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
@@ -155,14 +156,97 @@ function snippet(text, query) {
   return s.replace(new RegExp(escapeRegex(escapeHtml(query)), "ig"), (m) => `<mark>${m}</mark>`);
 }
 
+const searchSynonyms = {
+  "ml": ["machine learning"],
+  "ai": ["artificial intelligence", "machine learning"],
+  "nlp": ["language models and nlp", "natural language"],
+  "llm": ["language models"],
+  "dl": ["deep learning"],
+  "uni": ["technological university dublin", "tu dublin"],
+  "university": ["technological university dublin", "tu dublin"],
+  "college": ["technological university dublin", "tu dublin"],
+  "tud": ["tu dublin", "technological university dublin"],
+  "job": ["data engineer intern", "colgate-palmolive"],
+  "work": ["data engineer intern", "colgate-palmolive"],
+  "internship": ["data engineer intern", "placement"],
+  "colgate": ["colgate-palmolive"],
+  "grades": ["overall grade", "grade"],
+  "results": ["overall grade", "grade"],
+  "email": ["x00167934@mytudublin.ie"],
+  "cv": ["download my cv"],
+  "resume": ["download my cv"],
+  "js": ["javascript"],
+  "db": ["database"],
+  "dataviz": ["data visualisation"],
+  "visualization": ["visualisation"],
+  "first aid": ["st john ambulance"],
+  "art": ["painting"],
+  "phone": ["mobile"]
+};
+
+const normalise = (t) => t.toLowerCase().replace(/[^a-z0-9@.+#\s-]/g, " ").replace(/\s+/g, " ").trim();
+
+function editDistance(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+const startsWord = (text, term) => new RegExp(`(^|[\\s-])${escapeRegex(term)}`).test(text);
+
+function closestWord(query, words) {
+  const allowed = query.length >= 8 ? 2 : 1;
+  let best = null;
+  let bestDist = allowed + 1;
+  words.forEach((w) => {
+    if (w.length < 4) return;
+    const d = editDistance(query, w);
+    if (d < bestDist) { bestDist = d; best = w; }
+  });
+  return bestDist <= allowed ? best : null;
+}
+
+function findMatches(q, index) {
+  const query = normalise(q);
+  const exact = index.filter((item) => startsWord(normalise(item.text), query));
+  if (exact.length) return { results: exact, term: q, note: "" };
+
+  const terms = searchSynonyms[query];
+  if (terms) {
+    const found = index.filter((item) => terms.some((t) => startsWord(normalise(item.text), t)));
+    if (found.length) {
+      const term = terms.find((t) => found.some((item) => startsWord(normalise(item.text), t)));
+      return { results: found, term, note: `Showing results for “${term}”` };
+    }
+  }
+
+  if (query.length >= 4 && !query.includes(" ")) {
+    const words = [...new Set(index.flatMap((item) => normalise(item.text).split(" ")))];
+    const guess = closestWord(query, words);
+    if (guess) {
+      const found = index.filter((item) => normalise(item.text).split(" ").includes(guess));
+      return { results: found, term: guess, note: `Showing results for “${guess}”` };
+    }
+  }
+  return { results: [], term: q, note: "" };
+}
+
 function runSearch() {
   const q = searchInput.value.trim();
   activeIndex = -1;
   if (q.length < 2) { closeResults(); return; }
 
+  const match = findMatches(q, buildIndex());
   const seen = new Set();
-  currentResults = buildIndex().filter((item) => {
-    if (!item.text.toLowerCase().includes(q.toLowerCase())) return false;
+  currentResults = match.results.filter((item) => {
     const key = item.sectionId + item.text;
     if (seen.has(key)) return false;
     seen.add(key);
@@ -176,12 +260,13 @@ function runSearch() {
       </div>`;
     statusEl.textContent = `No results for ${q}`;
   } else {
-    resultsBox.innerHTML = currentResults.map((r, i) => `
+    const note = match.note ? `<div class="list-group-item small text-body-secondary search-note"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>${escapeHtml(match.note)}</div>` : "";
+    resultsBox.innerHTML = note + currentResults.map((r, i) => `
       <button type="button" class="list-group-item list-group-item-action" role="option" id="sr-${i}" data-index="${i}" aria-selected="false">
         <div class="result-section">${escapeHtml(r.sectionTitle)}</div>
-        <div class="small">${snippet(r.text, q)}</div>
+        <div class="small">${snippet(r.text, match.term)}</div>
       </button>`).join("");
-    statusEl.textContent = `${currentResults.length} result${currentResults.length > 1 ? "s" : ""} found`;
+    statusEl.textContent = `${currentResults.length} result${currentResults.length > 1 ? "s" : ""} found${match.note ? `. ${match.note}` : ""}`;
   }
   resultsBox.hidden = false;
   searchInput.setAttribute("aria-expanded", "true");
@@ -244,9 +329,19 @@ resultsBox.addEventListener("click", (e) => {
 document.addEventListener("click", (e) => { if (!e.target.closest("#searchForm")) closeResults(); });
 
 document.addEventListener("keydown", (e) => {
-  const typing = ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName);
+  const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
   if (e.key === "/" && !typing) { e.preventDefault(); searchInput.focus(); }
+  if (e.key === "?" && !typing) { e.preventDefault(); bootstrap.Modal.getOrCreateInstance($("#helpModal")).show(); }
 });
+
+$$("[data-help-search]").forEach((btn) => btn.addEventListener("click", () => {
+  bootstrap.Modal.getOrCreateInstance($("#helpModal")).hide();
+  setTimeout(() => {
+    searchInput.value = btn.dataset.helpSearch;
+    searchInput.focus();
+    runSearch();
+  }, 350);
+}));
 
 const form = $("#contactForm");
 const fields = {

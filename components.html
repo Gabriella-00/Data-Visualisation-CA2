@@ -31,7 +31,7 @@
         <tr><th scope="row">Scrollspy</th><td>Navbar links</td><td>Underlines the section the user is reading, so they always know where they are on the page.</td></tr>
         <tr><th scope="row">Grid system</th><td>Every section</td><td>Rearranges the layout for mobile, tablet and desktop.</td></tr>
         <tr><th scope="row">Buttons</th><td>Hero, projects, contact, contact modal</td><td>One filled primary button per area, with secondary actions as outline buttons. Includes a "Download my CV" button that downloads my CV as a PDF.</td></tr>
-        <tr><th scope="row">Modal</th><td>"Contact me" button in the hero and contact section</td><td>Shows my contact card without leaving the page. Includes a copy email button.</td></tr>
+        <tr><th scope="row">Modal</th><td>"Contact me" button in the hero and contact section, help button in the navbar</td><td>Shows my contact card or a short guide to the site without leaving the page. The contact card includes a copy email button.</td></tr>
         <tr><th scope="row">Cards</th><td>About, education, projects, experience, skills, hobbies</td><td>Group related information into clear blocks.</td></tr>
         <tr><th scope="row">Nav pills (tabs)</th><td>Education</td><td>One year of grades is shown at a time instead of four long tables.</td></tr>
         <tr><th scope="row">Tables</th><td>Module grades</td><td>Light rules only, with grades right aligned and an overall grade row.</td></tr>
@@ -54,11 +54,12 @@
   <h2>JavaScript features</h2>
   <p>All of these are in <code>js/main.js</code>.</p>
   <ol>
-    <li class="mb-3"><strong>Page search (dynamic content).</strong> The search box is always visible. As the user types, it builds a list of matching text from every section and shows it with the match highlighted. Arrow keys move through the results and Enter jumps to one. If the result is hidden in a tab or a closed panel, the script opens it first. When nothing matches, it says so and suggests other words to try. Pressing <kbd>/</kbd> anywhere puts the cursor in the search box.</li>
+    <li class="mb-3"><strong>Page search (dynamic content).</strong> The search box is always visible. As the user types, it builds a list of matching text from every section and shows it with the match highlighted. Arrow keys move through the results and Enter jumps to one. If the result is hidden in a tab or a closed panel, the script opens it first. When nothing matches, it says so and suggests other words to try. Pressing <kbd>/</kbd> anywhere puts the cursor in the search box. The search is also forgiving: short forms like "ML", "uni" or "CV" are understood, and small spelling mistakes such as "pyhton" still find the right results, with a note saying what it searched for instead.</li>
     <li class="mb-3"><strong>Projects built from data, with filters (dynamic content).</strong> The project cards are created from a JavaScript list, so adding a project means adding one entry. Filter buttons are made from the project categories, each with a count. A line under the filters says how many projects are showing, and an empty category explains itself with a link back to all projects.</li>
     <li class="mb-3"><strong>Contact form with validation and feedback.</strong> Each field is checked when the user leaves it, not while they're still typing. Errors appear beside the field in plain language and the typed text is kept. On sending, the button is disabled and shows a spinner so it can't be pressed twice. A success message then explains what happens next. The message counter updates as the user types.</li>
     <li class="mb-3"><strong>Dark and light mode.</strong> Starts with the user's system setting and remembers their choice using local storage.</li>
     <li class="mb-3"><strong>Scroll progress bar and back to top button.</strong> A thin bar at the top shows how far down the page the user is. A back to top button appears after scrolling.</li>
+    <li class="mb-3"><strong>Help guide.</strong> The question mark button in the navbar, or pressing <kbd>?</kbd>, opens a short guide to using the site. Clicking the example in the guide runs a search for the user.</li>
     <li class="mb-3"><strong>Copy email.</strong> Copies my email address from the contact modal and confirms it with a toast.</li>
   </ol>
 
@@ -75,12 +76,13 @@
     <li><strong>Flexibility and efficiency of use:</strong> the <kbd>/</kbd> shortcut to search and arrow key navigation of results suit experienced users. The navbar and buttons suit everyone else.</li>
     <li><strong>Aesthetic and minimalist design:</strong> the first screen only has my photo, name, course and two buttons.</li>
     <li><strong>Help users recover from errors:</strong> form errors say what is wrong and how to fix it, and nothing the user typed is cleared.</li>
-    <li><strong>Help and documentation:</strong> tooltips on the icon buttons, help text under the email field and a hint in the search box.</li>
+    <li><strong>Help and documentation:</strong> a help button in the navbar opens a short guide to the site, which is easy to find and only shows what is needed. There are also tooltips on the icon buttons, help text under the email field and a hint in the search box.</li>
   </ul>
 
   <h3 class="h5 mt-4">UI design patterns</h3>
   <ul>
     <li><strong>Progressive disclosure:</strong> the education tabs, the "Read more" panels on projects and the skills accordion keep detail hidden until the user wants it.</li>
+    <li><strong>Forgiving format:</strong> the search accepts different ways of typing the same thing, like short forms and small spelling mistakes, and tells the user what it searched for.</li>
     <li><strong>Clear primary actions:</strong> "View my projects" is a filled button and "Contact me" is an outline button next to it.</li>
     <li><strong>Required field marker:</strong> the form says once at the top that all fields are required, since there are only three, rather than putting a marker on each.</li>
   </ul>
