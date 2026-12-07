@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Gabriella Kostova, Computing with Machine Learning and AI student at TU Dublin.">
+  <title>Gabriella Kostova | Portfolio</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <div class="scroll-progress" aria-hidden="true"><div id="scrollProgress"></div></div>
+
+  <nav id="mainNav" class="navbar navbar-expand-lg sticky-top border-bottom bg-body" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand home-link" href="#home" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Back to the top">
+        <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+        <span class="visually-hidden">Home</span>
+      </a>
+
+      <form class="site-search order-lg-3 ms-auto ms-lg-3" role="search" id="searchForm" autocomplete="off">
+        <label for="searchInput" class="visually-hidden">Search this page</label>
+        <div class="input-group input-group-sm">
+          <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+          <input id="searchInput" class="form-control" type="search" placeholder="Search (press /)"
+                 aria-describedby="searchStatus" aria-controls="searchResults" aria-expanded="false">
+        </div>
+        <div id="searchResults" class="search-results list-group shadow" role="listbox" hidden></div>
+        <div id="searchStatus" class="visually-hidden" aria-live="polite"></div>
+      </form>
+
+      <button id="themeToggle" class="btn btn-sm btn-outline-secondary ms-2 order-lg-4" type="button"
+              aria-label="Switch to dark mode" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Dark mode">
+        <i class="bi bi-moon-stars" aria-hidden="true"></i>
+      </button>
+
+      <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
+              aria-controls="navLinks" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse order-lg-2" id="navLinks">
+        <ul class="navbar-nav ms-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hobbies">Hobbies</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <header id="home" class="hero d-flex align-items-center" data-search-title="Home">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-md-4 text-center order-md-2">
+            <img src="images/profile.jpg"
+                 class="profile-photo rounded-circle shadow" width="260" height="260"
+                 alt="Photo of Gabriella Kostova">
+          </div>
+          <div class="col-md-8 order-md-1">
+            <p class="text-primary fw-semibold mb-2">Hi, I'm</p>
+            <h1 class="display-4 fw-bold mb-2">Gabriella Kostova</h1>
+            <p class="lead mb-4">BSc in Computing with Machine Learning and Artificial Intelligence<br class="d-none d-lg-inline">
+              Technological University Dublin</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#projects" class="btn btn-primary btn-lg">View my projects</a>
+              <button type="button" class="btn btn-outline-secondary btn-lg" data-bs-toggle="modal" data-bs-target="#contactModal">
+                <i class="bi bi-envelope me-1" aria-hidden="true"></i> Contact me
+              </button>
+            </div>
+          </div>
+        </div>
+        <a href="#about" class="scroll-hint" aria-label="Scroll to About me"><i class="bi bi-chevron-down" aria-hidden="true"></i></a>
+      </div>
+    </header>
+
+    <section id="about" class="section" data-search-title="About me">
+      <div class="container">
+        <h2 class="section-title"><i class="bi bi-person" aria-hidden="true"></i> About me</h2>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <p>I'm a fourth year Computing student at TU Dublin, specialising in machine learning and artificial intelligence. I enjoy solving problems with data.</p>
+            <p>My placement as a data engineering intern at Colgate-Palmolive showed me how much I like building things that other people depend on, from data pipelines to quality checks. I work well in a team and I'm comfortable explaining technical work to people who aren't technical.</p>
+            <p class="mb-0">I'm looking for a graduate role in data or machine learning where I can keep developing my skills.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h6 text-uppercase text-body-secondary mb-3">Quick facts</h3>
+                <ul class="list-unstyled facts mb-0">
+                  <li><i class="bi bi-mortarboard" aria-hidden="true"></i> Level 8 degree, final year</li>
+                  <li><i class="bi bi-geo-alt" aria-hidden="true"></i> Dublin, Ireland</li>
+                  <li><i class="bi bi-briefcase" aria-hidden="true"></i> 8 month data engineering placement</li>
+                  <li><i class="bi bi-search-heart" aria-hidden="true"></i> Looking for graduate roles in data and ML</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section section-alt" data-search-title="Education">
+      <div class="container">
+        <h2 class="section-title"><i class="bi bi-mortarboard" aria-hidden="true"></i> Education</h2>
+
+        <div class="card mb-4">
+          <div class="card-body d-md-flex justify-content-between align-items-start">
+            <div>
+              <h3 class="h5 mb-1">BSc in Computing with Machine Learning and Artificial Intelligence (Level 8)</h3>
+              <p class="mb-0 text-body-secondary">Technological University Dublin</p>
+            </div>
+            <span class="badge text-bg-primary mt-2 mt-md-0">Final year</span>
+          </div>
+        </div>
+
+        <p class="text-body-secondary small mb-2">Choose a year to see the modules and grades.</p>
+        <ul class="nav nav-pills mb-3 flex-wrap" id="gradeTabs" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="y4-tab" data-bs-toggle="pill" data-bs-target="#y4" type="button" role="tab" aria-controls="y4" aria-selected="true">Year 4</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="y2-tab" data-bs-toggle="pill" data-bs-target="#y2" type="button" role="tab" aria-controls="y2" aria-selected="false">Year 2</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="y1-tab" data-bs-toggle="pill" data-bs-target="#y1" type="button" role="tab" aria-controls="y1" aria-selected="false">Year 1</button></li>
+        </ul>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="y4" role="tabpanel" aria-labelledby="y4-tab" tabindex="0">
+            <div class="card"><div class="card-body">
+              <p class="mb-3">Final year grades will be added once results are released. Modules I'm taking this year include:</p>
+              <ul class="mb-0">
+                <li>Final Year Project</li>
+                <li>Deep Learning and MLOps</li>
+                <li>Language Models and NLP</li>
+                <li>Data Visualisation</li>
+                <li>Enterprise Performance Architecture</li>
+                <li>Ethics and IT/Data Governance</li>
+              </ul>
+            </div></div>
+          </div>
+
+          <div class="tab-pane fade" id="y2" role="tabpanel" aria-labelledby="y2-tab" tabindex="0">
+            <div class="card"><div class="card-body">
+              <div class="table-responsive">
+                <table class="table grade-table align-middle mb-0">
+                  <caption class="visually-hidden">Year 2 modules and grades</caption>
+                  <thead><tr><th scope="col">Module</th><th scope="col" class="text-end">Grade</th></tr></thead>
+                  <tbody>
+                    <tr><td>Project</td><td class="text-end">B</td></tr>
+                    <tr><td>Routing and Switching Essentials</td><td class="text-end">B</td></tr>
+                    <tr><td>Data Administration and Analysis</td><td class="text-end">B-</td></tr>
+                    <tr><td>Information Security</td><td class="text-end">C+</td></tr>
+                    <tr><td>Advanced Database Technologies</td><td class="text-end">C+</td></tr>
+                    <tr><td>Network Fundamentals</td><td class="text-end">C</td></tr>
+                    <tr><td>IT Scripting and Automation</td><td class="text-end">C</td></tr>
+                    <tr><td>IT Service Management</td><td class="text-end">C</td></tr>
+                    <tr><td>Software Quality Assurance and Testing</td><td class="text-end">D</td></tr>
+                    <tr><td>Client-Side Web Development</td><td class="text-end">D</td></tr>
+                    <tr><td>Discrete Mathematics 2</td><td class="text-end">D</td></tr>
+                    <tr><td>Management Science</td><td class="text-end">D</td></tr>
+                    <tr><td>Web Design and Development</td><td class="text-end">D</td></tr>
+                  </tbody>
+                  <tfoot><tr><th scope="row">Overall grade</th><td class="text-end fw-semibold">2.15</td></tr></tfoot>
+                </table>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="tab-pane fade" id="y1" role="tabpanel" aria-labelledby="y1-tab" tabindex="0">
+            <div class="card"><div class="card-body">
+              <div class="table-responsive">
+                <table class="table grade-table align-middle mb-0">
+                  <caption class="visually-hidden">Year 1 modules and grades</caption>
+                  <thead><tr><th scope="col">Module</th><th scope="col" class="text-end">Grade</th></tr></thead>
+                  <tbody>
+                    <tr><td>Software Development 1</td><td class="text-end">B</td></tr>
+                    <tr><td>Operating Systems Fundamentals</td><td class="text-end">B</td></tr>
+                    <tr><td>Critical Skills Development</td><td class="text-end">B</td></tr>
+                    <tr><td>Statistics</td><td class="text-end">C+</td></tr>
+                    <tr><td>Social Media Communications</td><td class="text-end">C+</td></tr>
+                    <tr><td>Systems Analysis</td><td class="text-end">C+</td></tr>
+                    <tr><td>Database Fundamentals</td><td class="text-end">C</td></tr>
+                    <tr><td>Discrete Mathematics 1</td><td class="text-end">C</td></tr>
+                    <tr><td>Visual Design and User Experience</td><td class="text-end">C</td></tr>
+                    <tr><td>Computer Architecture</td><td class="text-end">C</td></tr>
+                    <tr><td>Business and Information Systems</td><td class="text-end">C</td></tr>
+                    <tr><td>Software Development 2</td><td class="text-end">D</td></tr>
+                  </tbody>
+                  <tfoot><tr><th scope="row">Overall grade</th><td class="text-end fw-semibold">2.33</td></tr></tfoot>
+                </table>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" data-search-title="Projects">
+      <div class="container">
+        <h2 class="section-title"><i class="bi bi-kanban" aria-hidden="true"></i> Projects</h2>
+
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-4" role="group" aria-label="Filter projects">
+          <span class="text-body-secondary small me-1">Filter:</span>
+          <div id="projectFilters" class="d-flex flex-wrap gap-2"></div>
+        </div>
+
+        <p id="projectCount" class="small text-body-secondary" aria-live="polite"></p>
+        <div id="projectGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="section section-alt" data-search-title="Work experience">
+      <div class="container">
+        <h2 class="section-title"><i class="bi bi-briefcase" aria-hidden="true"></i> Work experience</h2>
+
+        <div class="timeline">
+          <article class="card timeline-item">
+            <div class="card-body">
+              <div class="d-md-flex justify-content-between align-items-start mb-2">
+                <div>
+                  <h3 class="h5 mb-1">Data Engineer Intern</h3>
+                  <p class="mb-0 fw-semibold text-primary">Colgate-Palmolive</p>
+                </div>
+                <span class="badge text-bg-light border mt-2 mt-md-0"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>January 2024 to August 2024</span>
+              </div>
+              <ul class="mb-0">
+                <li>Built and maintained data pipelines and data models for large datasets.</li>
+                <li>Ran quality assurance checks on collected data.</li>
+                <li>Helped to optimise database performance.</li>
+                <li>Worked with cross-functional teams to understand business requirements and provide technical solutions.</li>
+                <li>Assisted in developing new tools for data storage and retrieval.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" data-search-title="Skills and achievements">
+      <div class="container">
+        <h2 class="section-title"><i class="bi bi-tools" aria-hidden="true"></i> Skills and achievements</h2>
+
+        <h3 class="h5 mb-3">Technical skills</h3>
+        <div class="row g-3 mb-5">
+          <div class="col-sm-6 col-lg-4">
+            <div class="card h-100 skill-card"><div class="card-body">
+              <h4 class="h6"><i class="bi bi-cpu" aria-hidden="true"></i> Machine learning</h4>
+              <p class="small text-body-secondary mb-2">Clustering, neural networks and image classification with CNNs.</p>
+              <span class="badge rounded-pill skill-badge">Python</span> <span class="badge rounded-pill skill-badge">Pandas</span> <span class="badge rounded-pill skill-badge">K-means</span> <span class="badge rounded-pill skill-badge">CNNs</span>
+            </div></div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="card h-100 skill-card"><div class="card-body">
+              <h4 class="h6"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> Data analysis and visualisation</h4>
+              <p class="small text-body-secondary mb-2">Analysing data with statistics and presenting it clearly.</p>
+              <span class="badge rounded-pill skill-badge">Excel</span> <span class="badge rounded-pill skill-badge">Python</span> <span class="badge rounded-pill skill-badge">Tableau</span> <span class="badge rounded-pill skill-badge">Matplotlib</span>
+            </div></div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="card h-100 skill-card"><div class="card-body">
+              <h4 class="h6"><i class="bi bi-database" aria-hidden="true"></i> Databases</h4>
+              <p class="small text-body-secondary mb-2">Writing queries, designing schemas and administering databases.</p>
+              <span class="badge rounded-pill skill-badge">SQL</span> <span class="badge rounded-pill skill-badge">Oracle 11g</span> <span class="badge rounded-pill skill-badge">Firestore</span>
+            </div></div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="card h-100 skill-card"><div class="card-body">
+              <h4 class="h6"><i class="bi bi-terminal" aria-hidden="true"></i> Operating systems and scripting</h4>
+              <p class="small text-body-secondary mb-2">Comfortable on Windows and Linux, with scripting for automation.</p>
+              <span class="badge rounded-pill skill-badge">Linux</span> <span class="badge rounded-pill skill-badge">Bash</span> <span class="badge rounded-pill skill-badge">PowerShell</span>
+            </div></div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="card h-100 skill-card"><div class="card-body">
+              <h4 class="h6"><i class="bi bi-hdd-network" aria-hidden="true"></i> Networking and cloud</h4>
+              <p class="small text-body-secondary mb-2">Designing and troubleshooting networks and configuring routers.</p>
+              <span class="badge rounded-pill skill-badge">Cisco IOS</span> <span class="badge rounded-pill skill-badge">Google Cloud</span> <span class="badge rounded-pill skill-badge">Firebase</span>
+            </div></div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="card h-100 skill-card"><div class="card-body">
+              <h4 class="h6"><i class="bi bi-code-slash" aria-hidden="true"></i> Web development</h4>
+              <p class="small text-body-secondary mb-2">Responsive websites built with Bootstrap and JavaScript.</p>
+              <span class="badge rounded-pill skill-badge">HTML</span> <span class="badge rounded-pill skill-badge">CSS</span> <span class="badge rounded-pill skill-badge">Bootstrap</span> <span class="badge rounded-pill skill-badge">JavaScript</span> <span class="badge rounded-pill skill-badge">Git</span>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h3 class="h5 mb-3">General skills</h3>
+            <div class="accordion" id="generalSkills">
+              <div class="accordion-item">
+                <h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#gs1" aria-expanded="false" aria-controls="gs1"><i class="bi bi-people me-2" aria-hidden="true"></i>Teamwork</button></h4>
+                <div id="gs1" class="accordion-collapse collapse" data-bs-parent="#generalSkills"><div class="accordion-body">I've worked in teams on college projects and during my placement, meeting tight deadlines together.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#gs3" aria-expanded="false" aria-controls="gs3"><i class="bi bi-clock me-2" aria-hidden="true"></i>Time management</button></h4>
+                <div id="gs3" class="accordion-collapse collapse" data-bs-parent="#generalSkills"><div class="accordion-body">I plan my work so I meet deadlines, even with several college assignments running at once.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#gs4" aria-expanded="false" aria-controls="gs4"><i class="bi bi-puzzle me-2" aria-hidden="true"></i>Problem solving</button></h4>
+                <div id="gs4" class="accordion-collapse collapse" data-bs-parent="#generalSkills"><div class="accordion-body">I break difficult problems into smaller steps and test each one, which helped when our second year project hit database issues.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <h3 class="h5 mb-3">Achievements</h3>
+            <ul class="list-group">
+              <li class="list-group-item d-flex gap-3">
+                <i class="bi bi-award fs-4 text-primary" aria-hidden="true"></i>
+                <div><h4 class="h6 mb-1">Class Representative</h4><p class="mb-0 small text-body-secondary">Represented my class and organised events to bring people together.</p></div>
+              </li>
+              <li class="list-group-item d-flex gap-3">
+                <i class="bi bi-trophy fs-4 text-primary" aria-hidden="true"></i>
+                <div><h4 class="h6 mb-1">St John Ambulance regional competitions</h4><p class="mb-0 small text-body-secondary">Represented the organisation in first aid competitions.</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt" data-search-title="Contact">
+      <div class="container">
+        <h2 class="section-title"><i class="bi bi-envelope" aria-hidden="true"></i> Contact me</h2>
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <p>I'm happy to hear about graduate roles, projects or anything in this portfolio. Email is the quickest way to reach me.</p>
+            <ul class="list-unstyled contact-list">
+              <li><i class="bi bi-envelope" aria-hidden="true"></i><span><strong>Email:</strong> <a href="mailto:x00167934@mytudublin.ie" class="js-email">x00167934@mytudublin.ie</a></span></li>
+              <li><i class="bi bi-linkedin" aria-hidden="true"></i><span><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/gabriella-kostova-8b14a9193/" target="_blank" rel="noopener">gabriella-kostova<span class="visually-hidden"> (opens in a new tab)</span></a></span></li>
+              <li><i class="bi bi-github" aria-hidden="true"></i><span><strong>GitHub:</strong> <a href="https://github.com/Gabriella-00" target="_blank" rel="noopener">Gabriella-00<span class="visually-hidden"> (opens in a new tab)</span></a></span></li>
+              <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span><strong>Location:</strong> Dublin, Ireland</span></li>
+            </ul>
+            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#contactModal">
+              <i class="bi bi-person-vcard me-1" aria-hidden="true"></i> Show contact card
+            </button>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card"><div class="card-body p-4">
+              <h3 class="h5 mb-1">Send me a message</h3>
+              <p class="small text-body-secondary mb-3">All fields are required. Sending opens your email app with the message filled in.</p>
+              <form id="contactForm" novalidate>
+                <div class="mb-3">
+                  <label for="cfName" class="form-label">Your name</label>
+                  <input type="text" class="form-control" id="cfName" name="name" autocomplete="name" required aria-describedby="cfNameError">
+                  <div id="cfNameError" class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="cfEmail" class="form-label">Your email</label>
+                  <input type="email" class="form-control" id="cfEmail" name="email" autocomplete="email" inputmode="email" required aria-describedby="cfEmailHelp cfEmailError">
+                  <div id="cfEmailHelp" class="form-text">So I can reply to you, for example name@company.com</div>
+                  <div id="cfEmailError" class="invalid-feedback">Please enter an email address like name@company.com.</div>
+                </div>
+                <div class="mb-3">
+                  <label for="cfMessage" class="form-label">Message</label>
+                  <textarea class="form-control" id="cfMessage" name="message" rows="4" maxlength="500" required aria-describedby="cfCount cfMessageError"></textarea>
+                  <div class="d-flex justify-content-between">
+                    <div id="cfMessageError" class="invalid-feedback">Please write a message of at least 10 characters.</div>
+                    <small id="cfCount" class="form-text ms-auto">0 / 500</small>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" id="cfSubmit">
+                  <span class="spinner-border spinner-border-sm me-1 d-none" aria-hidden="true"></span>
+                  <span class="btn-label">Send message</span>
+                </button>
+                <div id="cfStatus" class="mt-3" aria-live="polite"></div>
+              </form>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hobbies" class="section" data-search-title="Hobbies and interests">
+      <div class="container">
+        <h2 class="section-title"><i class="bi bi-heart" aria-hidden="true"></i> Hobbies and interests</h2>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 hobby-card"><div class="card-body">
+              <i class="bi bi-heart-pulse hobby-icon" aria-hidden="true"></i>
+              <h3 class="h6">St John Ambulance volunteer</h3>
+              <p class="small mb-0">I volunteer with St John Ambulance, keeping people safe at public events and keeping my first aid training up to date.</p>
+            </div></div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 hobby-card"><div class="card-body">
+              <i class="bi bi-balloon hobby-icon" aria-hidden="true"></i>
+              <h3 class="h6">Organising events</h3>
+              <p class="small mb-0">I enjoy planning social events and getting people involved, which started with my roles in college.</p>
+            </div></div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 hobby-card"><div class="card-body">
+              <i class="bi bi-palette hobby-icon" aria-hidden="true"></i>
+              <h3 class="h6">Painting</h3>
+              <p class="small mb-0">Painting is how I relax. It has also helped my design work, giving me a good eye for visual detail and a more creative way of thinking.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 border-top">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small text-body-secondary">
+      <span>&copy; <span id="year"></span> Gabriella Kostova</span>
+      <a href="#home" class="link-secondary text-decoration-none"><i class="bi bi-arrow-up-circle me-1" aria-hidden="true"></i>Back to top</a>
+    </div>
+  </footer>
+
+  <a href="#home" id="backToTop" class="btn btn-primary back-to-top shadow" aria-label="Back to top">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </a>
+
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="contactModalLabel"><i class="bi bi-person-vcard me-2" aria-hidden="true"></i>Contact Gabriella</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-unstyled contact-list mb-0">
+            <li><i class="bi bi-envelope" aria-hidden="true"></i>
+              <span class="flex-grow-1"><strong>Email</strong><br><a id="modalEmail" href="mailto:x00167934@mytudublin.ie">x00167934@mytudublin.ie</a></span>
+              <button type="button" class="btn btn-sm btn-outline-primary" id="copyEmail" aria-label="Copy email address"><i class="bi bi-clipboard" aria-hidden="true"></i> Copy</button>
+            </li>
+            <li><i class="bi bi-linkedin" aria-hidden="true"></i><span><strong>LinkedIn</strong><br><a href="https://www.linkedin.com/in/gabriella-kostova-8b14a9193/" target="_blank" rel="noopener">gabriella-kostova<span class="visually-hidden"> (opens in a new tab)</span></a></span></li>
+            <li><i class="bi bi-github" aria-hidden="true"></i><span><strong>GitHub</strong><br><a href="https://github.com/Gabriella-00" target="_blank" rel="noopener">Gabriella-00<span class="visually-hidden"> (opens in a new tab)</span></a></span></li>
+            <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span><strong>Location</strong><br>Dublin, Ireland</span></li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="#contact" class="btn btn-primary" data-bs-dismiss="modal">Send a message</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="feedbackToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastText">Done</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
